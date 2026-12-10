@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Kelkoo Group Sales Tracking - official Magento module.
+ *
+ * @author    Kelkoo Group
+ * @copyright Kelkoo Group
+ * @license   https://opensource.org/licenses/OSL-3.0 Open Software License version 3.0
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <kelkoogroup_salestracking>
+            <general>
+                <enabled>1</enabled>
+            </general>
+        </kelkoogroup_salestracking>
+    </default>
+</config>

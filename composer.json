@@ -1,0 +1,53 @@
+{
+    "name": "kelkoogroup/module-sales-tracking",
+    "description": "Official Kelkoo Group Sales Tracking module for Magento Open Source, Adobe Commerce and Mage-OS",
+    "type": "magento2-module",
+    "version": "2.0.0",
+    "license": "OSL-3.0",
+    "authors": [
+        {
+            "name": "Kelkoo Group"
+        }
+    ],
+    "keywords": ["magento", "magento2", "mage-os", "kelkoo", "sales tracking"],
+    "require": {
+        "php": "~8.2.0||~8.3.0||~8.4.0||~8.5.0",
+        "magento/framework": "~103.0.7",
+        "magento/module-backend": "~102.0.7",
+        "magento/module-checkout": "~100.4.7",
+        "magento/module-config": "~101.2.7",
+        "magento/module-cookie": "~100.4.7",
+        "magento/module-csp": "~100.4.6",
+        "magento/module-customer": "~103.0.7",
+        "magento/module-sales": "~103.0.7",
+        "magento/module-store": "~101.1.7"
+    },
+    "require-dev": {
+        "magento/magento-coding-standard": "^42",
+        "phpunit/phpunit": "^11.5.58"
+    },
+    "autoload": {
+        "files": [
+            "registration.php"
+        ],
+        "psr-4": {
+            "KelkooGroup\\SalesTracking\\": ""
+        }
+    },
+    "config": {
+        "allow-plugins": {
+            "magento/composer-dependency-version-audit-plugin": false,
+            "magento/magento-composer-installer": false,
+            "dealerdirect/phpcodesniffer-composer-installer": false
+        },
+        "sort-packages": true
+    },
+    "scripts": {
+        "post-install-cmd": [
+            "([ $COMPOSER_DEV_MODE -eq 0 ] || vendor/bin/phpcs --config-set installed_paths ../../magento/magento-coding-standard/,../../phpcsstandards/phpcsutils/,../../magento/php-compatibility-fork/)"
+        ],
+        "post-update-cmd": [
+            "([ $COMPOSER_DEV_MODE -eq 0 ] || vendor/bin/phpcs --config-set installed_paths ../../magento/magento-coding-standard/,../../phpcsstandards/phpcsutils/,../../magento/php-compatibility-fork/)"
+        ]
+    }
+}

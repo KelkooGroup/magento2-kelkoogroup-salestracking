@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<ruleset name="KelkooGroup_SalesTracking">
+    <description>Magento 2 coding standard (magento/magento-coding-standard).</description>
+    <file>.</file>
+    <exclude-pattern>vendor/*</exclude-pattern>
+    <exclude-pattern>.phpunit.cache/*</exclude-pattern>
+    <arg name="extensions" value="php,phtml,xml"/>
+    <arg value="sp"/>
+    <rule ref="Magento2"/>
+    <!-- Admin labels and comments are translatable phrases: each must stay on
+         one line to match its i18n/en_US.csv entry. -->
+    <rule ref="Generic.Files.LineLength">
+        <exclude-pattern>etc/adminhtml/system.xml</exclude-pattern>
+    </rule>
+</ruleset>

@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Kelkoo Group Sales Tracking - official Magento module.
+ *
+ * @author    Kelkoo Group
+ * @copyright Kelkoo Group
+ * @license   https://opensource.org/licenses/OSL-3.0 Open Software License version 3.0
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd">
+    <event name="checkout_onepage_controller_success_action">
+        <observer name="kelkoogroup_salestracking_track_sale"
+                  instance="KelkooGroup\SalesTracking\Observer\TrackSaleOnSuccessPage"/>
+    </event>
+</config>

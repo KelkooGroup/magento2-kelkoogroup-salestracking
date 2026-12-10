@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Kelkoo Group Sales Tracking - official Magento module.
+ *
+ * @author    Kelkoo Group
+ * @copyright Kelkoo Group
+ * @license   https://opensource.org/licenses/OSL-3.0 Open Software License version 3.0
+ */
+-->
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <!-- One row per order already sent, so a reload of the success page
+         doesn't send the sale twice. No foreign key to sales_order: a row
+         left behind by a deleted order is harmless. -->
+    <table name="kelkoogroup_salestracking_tracked_order" resource="default" engine="innodb"
+           comment="Kelkoo Group Sales Tracking - orders already sent">
+        <column xsi:type="int" name="order_id" unsigned="true" nullable="false" identity="false"
+                comment="Order entity_id"/>
+        <column xsi:type="timestamp" name="created_at" on_update="false" nullable="false" default="CURRENT_TIMESTAMP"
+                comment="Tracked at"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="order_id"/>
+        </constraint>
+    </table>
+</schema>

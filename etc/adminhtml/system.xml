@@ -1,0 +1,52 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Kelkoo Group Sales Tracking - official Magento module.
+ *
+ * @author    Kelkoo Group
+ * @copyright Kelkoo Group
+ * @license   https://opensource.org/licenses/OSL-3.0 Open Software License version 3.0
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <tab id="kelkoogroup" translate="label" sortOrder="400">
+            <label>Kelkoo Group</label>
+        </tab>
+        <section id="kelkoogroup_salestracking" translate="label" sortOrder="10"
+                 showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Sales Tracking</label>
+            <tab>kelkoogroup</tab>
+            <resource>KelkooGroup_SalesTracking::config</resource>
+            <group id="general" translate="label comment" sortOrder="10"
+                   showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Kelkoo Group Sales Tracking</label>
+                <comment><![CDATA[You received your Merchant Identifier by email at subscription - if you no longer have it, ask your Kelkoo Group account manager. Add one row per Kelkoo Group campaign running on this website - most websites only need one. Use the scope switcher to set a different Merchant Identifier per website.]]></comment>
+                <field id="legacy_module_warning" translate="label" sortOrder="5"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Previous Kelkoo integration</label>
+                    <frontend_model>KelkooGroup\SalesTracking\Block\Adminhtml\System\Config\LegacyModuleWarning</frontend_model>
+                </field>
+                <field id="enabled" translate="label comment" type="select" sortOrder="10"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Enabled</label>
+                    <comment>Sales are only sent when enabled and at least one campaign is configured.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="campaigns" translate="label comment" sortOrder="20"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Campaigns</label>
+                    <comment><![CDATA[Merchant Identifier: the unique ID representing your shop within the Kelkoo Group system (also called comId), digits only.<br/>Country: optional, the 2-letter code of the country your products are listed on Kelkoo for (fr, uk, de, es, it, nl, nb for Flemish Belgium, be, at, ch, dk, fi, no, se, pl, pt, cz, mx, us...).]]></comment>
+                    <frontend_model>KelkooGroup\SalesTracking\Block\Adminhtml\System\Config\Campaigns</frontend_model>
+                    <backend_model>KelkooGroup\SalesTracking\Model\Config\Backend\Campaigns</backend_model>
+                </field>
+                <field id="consent" translate="label comment" type="note" sortOrder="30"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Consent</label>
+                    <comment><![CDATA[The lead tag (https://s.kk-resources.com/leadtag.js, loaded on every page) must only run once the visitor has given consent.<br/>With Magento's Cookie Restriction Mode (Stores > Configuration > General > Web > Default Cookie Settings), the module does it: the lead tag waits until the visitor clicks "Allow Cookies".<br/>With a consent management platform (CMP) instead, declare the lead tag in it as an advertising script.<br/>Do not block the conversion tag (https://s.kk-resources.com/ks.js, order success page) or the whole s.kk-resources.com domain: a blocked conversion tag means under-reported sales.]]></comment>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

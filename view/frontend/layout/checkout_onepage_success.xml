@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Kelkoo Group Sales Tracking - official Magento module.
+ *
+ * @author    Kelkoo Group
+ * @copyright Kelkoo Group
+ * @license   https://opensource.org/licenses/OSL-3.0 Open Software License version 3.0
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <!-- A block of our own next to the core success block, rather than a
+             preference on Magento\Checkout\Block\Onepage\Success: nothing for
+             themes or other extensions to conflict with. -->
+        <referenceContainer name="content">
+            <block class="Magento\Framework\View\Element\Template"
+                   name="kelkoogroup.salestracking.conversion_tag"
+                   template="KelkooGroup_SalesTracking::conversion-tag.phtml"
+                   after="-"
+                   cacheable="false">
+                <arguments>
+                    <argument name="view_model" xsi:type="object">
+                        KelkooGroup\SalesTracking\ViewModel\ConversionTag
+                    </argument>
+                </arguments>
+            </block>
+        </referenceContainer>
+    </body>
+</page>

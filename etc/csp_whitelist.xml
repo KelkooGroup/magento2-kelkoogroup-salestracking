@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Kelkoo Group Sales Tracking - official Magento module.
+ *
+ * @author    Kelkoo Group
+ * @copyright Kelkoo Group
+ * @license   https://opensource.org/licenses/OSL-3.0 Open Software License version 3.0
+ */
+-->
+<csp_whitelist xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+               xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Csp:etc/csp_whitelist.xsd">
+    <!-- s.kk-resources.com serves the tags; s.kelkoogroup.net receives the
+         lead and the sale (XHR/fetch and image), s.kelkoo.com is the
+         conversion tag's fallback endpoint. -->
+    <policies>
+        <policy id="script-src">
+            <values>
+                <value id="kelkoogroup_scripts" type="host">s.kk-resources.com</value>
+            </values>
+        </policy>
+        <policy id="connect-src">
+            <values>
+                <value id="kelkoogroup_tracking" type="host">s.kelkoogroup.net</value>
+                <value id="kelkoogroup_tracking_fallback" type="host">s.kelkoo.com</value>
+            </values>
+        </policy>
+        <policy id="img-src">
+            <values>
+                <value id="kelkoogroup_tracking" type="host">s.kelkoogroup.net</value>
+                <value id="kelkoogroup_tracking_fallback" type="host">s.kelkoo.com</value>
+            </values>
+        </policy>
+    </policies>
+</csp_whitelist>

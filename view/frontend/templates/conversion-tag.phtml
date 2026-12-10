@@ -1,0 +1,14 @@
+<?php
+/**
+ * Kelkoo Group Sales Tracking - official Magento module.
+ *
+ * @author    Kelkoo Group
+ * @copyright Kelkoo Group
+ * @license   https://opensource.org/licenses/OSL-3.0 Open Software License version 3.0
+ */
+
+/** @var \Magento\Framework\View\Element\Template $block */
+/** @var \KelkooGroup\SalesTracking\ViewModel\ConversionTag $viewModel */
+$viewModel = $block->getData('view_model');
+?>
+<?= /* @noEscape */ $viewModel->getHtml() ?>

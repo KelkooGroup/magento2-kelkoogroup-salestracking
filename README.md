@@ -1,45 +1,98 @@
-# Kelkoogroup Sales Tracking for Magento2 
+# Kelkoo Group Sales Tracking - Magento module
 
-Track your orders in Kelkoo.
+Official Kelkoo Group Sales Tracking (KST) module for Magento Open Source,
+Adobe Commerce (on-premises and cloud infrastructure) and Mage-OS, versions
+2.4.7, 2.4.8 and 2.4.9 (Mage-OS: the releases built on them), on PHP 8.2 to
+8.5. Works with Luma-based and Hyvä themes.
 
+## Installation
 
-## Implement the lead tag
+With Composer, from the Magento root:
 
-* If you want to add Kelkoogroup leadtag without creating a module, you can add the following code on your active theme.
 ```
-// YourTheme/Magento_Theme/layout/default_head_blocks.xml
-<script src="https://s.kk-resources.com/leadtag.js" src_type="url"/>
-```
-
-## Implement the conversion tag
-
-1. Under your magento installation create directory app/code/ if it’s missing
-2. go to /app/code
-3. Download [Kelkoogroup sales tracking](https://github.com/KelkooGroup/magento2-kelkoogroup-salestracking/archive/1.0.0.zip) module for magento 2. (compatible for Magento 2.2 and 2.3)
-4. copy magento2-kelkoogroup-salestracking-1.0.0.zip in directory /app/code
-5. extract magento2-kelkoogroup-salestracking-1.0.0.zip
-6. check directory tree, you should have something similar to: 
-```
-app/code/Kelkoo/Modulekelkoost/   
-|- Block   
-|    |- Success.php   
-|- etc   
-|    |- di.xml   
-|    |- module.xml   
-|- registration.php   
-|- view   
-|    |- frontend   
-|    |     |-  layout   
-|    |     |     |- checkout_onepage_success.xml   
-|    |     |-  templates   
-|    |     |     |- checkout   
-|    |     |     |     |- success.phtml 
-```
-7. Modify file app/code/Kelkoo/Modulekelkoost/view/frontend/templates/checkout/success.phtml to set the correct country and comid
-
-8. Enable kelkoost module :
-```
-php bin/magento module:enable Kelkoo_Modulekelkoost 
-php bin/magento setup:upgrade --keep-generated 
+composer require kelkoogroup/module-sales-tracking
+bin/magento module:enable KelkooGroup_SalesTracking
+bin/magento setup:upgrade
 ```
 
+In production mode, then also run:
+
+```
+bin/magento setup:di:compile
+bin/magento setup:static-content:deploy
+```
+
+Without Composer, extract the release zip into
+`app/code/KelkooGroup/SalesTracking` (`registration.php` directly in that
+folder), then run the same `bin/magento` commands.
+
+## Configuration
+
+In the admin, **Stores > Configuration > Kelkoo Group > Sales Tracking**:
+enter your merchant identifier (and optionally the country of the
+campaign). Settings can differ per website or store view, with the scope
+switcher. The full guide is in [PUBLIC-DOC.md](PUBLIC-DOC.md).
+
+## What it does
+
+- Lead tag (`leadtag.js`) in the `<head>` of every storefront page. It
+  carries nothing visitor-specific, so pages stay full-page-cacheable.
+- On the one-page checkout success page: the conversion tag (`ks.js`) and
+  the same sale sent server to server from the shop, so it is still tracked
+  when the visitor's browser blocks the conversion tag.
+- A sale is sent once, even when the customer reloads the success page.
+- The inline script is rendered through Magento's `SecureHtmlRenderer` and
+  the tracking hosts are declared in `etc/csp_whitelist.xml`, so it works
+  with Magento's Content Security Policy.
+
+## Consent
+
+The lead tag (`leadtag.js`) sets first-party cookies, so it must wait for
+the visitor's consent:
+
+- **Magento's Cookie Restriction Mode on** (`web/cookie/cookie_restriction`):
+  the module renders a small inline loader instead of the `leadtag.js`
+  `<script>`. It adds `leadtag.js` once the `user_allowed_save_cookie`
+  cookie accepts the current website - right away on later pages, or as
+  soon as the visitor clicks "Allow Cookies" on the landing page (Luma's
+  jQuery event `user:allowed:save:cookie`, Hyvä's window event
+  `user-allowed-save-cookie`).
+- **Mode off** (the default, shops with a third-party consent management
+  platform): the plain `leadtag.js` `<script>`, which the merchant's CMP
+  blocks by its URL until consent.
+
+The settings page and the public documentation say so. Never block the
+conversion tag (`ks.js`) - so never the whole `s.kk-resources.com` domain
+either.
+
+## Module layout
+
+```
+registration.php, composer.json, etc/module.xml   # module declaration
+etc/adminhtml/system.xml, etc/acl.xml, etc/config.xml
+                                    # settings page, its permission, defaults
+etc/db_schema.xml                   # table of orders already sent
+etc/frontend/events.xml             # success page observer
+etc/csp_whitelist.xml               # tracking hosts for Content Security Policy
+Observer/                           # tracks the order shown on the success page
+Model/                              # settings, sale mapping, server-to-server call
+ViewModel/, view/frontend/          # lead tag and conversion tag
+Block/Adminhtml/                    # settings page fields
+i18n/                               # admin translations
+Test/Unit/                          # unit tests
+```
+
+## Development
+
+```
+composer config repositories.mage-os composer https://mirror.mage-os.org/
+composer update --ignore-platform-req='ext-*'
+vendor/bin/phpunit
+vendor/bin/phpcs
+```
+
+(The first command edits `composer.json`; don't commit that change.)
+
+## License
+
+[Open Software License 3.0](LICENSE) (OSL-3.0).
