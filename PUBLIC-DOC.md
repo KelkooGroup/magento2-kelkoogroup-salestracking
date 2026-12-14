@@ -4,13 +4,12 @@ Install Kelkoo Sales Tracking on Magento Open Source, Adobe Commerce or
 Mage-OS with the official **Kelkoo Group Sales Tracking** module
 (`KelkooGroup_SalesTracking`).
 
-Supported: Magento Open Source and Adobe Commerce (on-premises and cloud
-infrastructure) 2.4.7, 2.4.8 and 2.4.9, Mage-OS releases built on them,
-PHP 8.2 to 8.5, Luma-based and Hyvä themes.
+Supported: 
+- Magento Open Source (on-premises and cloud infrastructure) 2.4.7, 2.4.8 and 2.4.9
+- Mage-OS releases built on them (PHP 8.2 to 8.5, Luma-based and Hyvä themes)
+- Adobe Commerce (on-premises) 2.4.7, 2.4.8 and 2.4.9
 
-**Adobe Commerce as a Cloud Service (SaaS)**: it doesn't accept
-modules. Add the tags with Google Tag Manager or by hand instead, see
-[Installation methods](https://docs.kelkoogroup.com/for-advertisers/kelkoo-sales-tracking/installation-methods).
+Adobe Commerce as a Cloud Service (SaaS) does not accept modules. Add the tags with Google Tag Manager or by hand instead, see [Installation methods](https://docs.kelkoogroup.com/for-advertisers/kelkoo-sales-tracking/installation-methods).
 
 ## Before you start
 
